@@ -1,0 +1,30 @@
+<idea-plugin>
+    <id>com.celiangarcia.promql</id>
+    <name>PromQL</name>
+    <vendor email="celian.garcia@users.noreply.github.com">Celian Garcia</vendor>
+    <description><![CDATA[
+        Syntax highlighting for PromQL files and Prometheus rule expressions in YAML.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.jetbrains.plugins.yaml</depends>
+    <depends>org.intellij.intelliLang</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType
+                name="PromQL"
+                language="PromQL"
+                implementationClass="com.celiangarcia.promql.PromQLFileType"
+                fieldName="INSTANCE"
+                extensions="promql"/>
+        <lang.syntaxHighlighterFactory
+                language="PromQL"
+                implementationClass="com.celiangarcia.promql.PromQLSyntaxHighlighterFactory"/>
+        <lang.parserDefinition
+                language="PromQL"
+                implementationClass="com.celiangarcia.promql.PromQLParserDefinition"/>
+        <languageInjectionContributor
+                implementationClass="com.celiangarcia.promql.PromQLYamlInjectionContributor"
+                language="yaml"/>
+    </extensions>
+</idea-plugin>
