@@ -4,6 +4,8 @@ import com.intellij.psi.TokenType
 import com.intellij.psi.tree.IElementType
 
 object PromQLTokenTypes {
+    val KEYWORD: IElementType = PromQLTokenType("KEYWORD")
+    val FUNCTION: IElementType = PromQLTokenType("FUNCTION")
     val IDENTIFIER: IElementType = PromQLTokenType("IDENTIFIER")
     val NUMBER: IElementType = PromQLTokenType("NUMBER")
     val STRING: IElementType = PromQLTokenType("STRING")
