@@ -1,6 +1,7 @@
 package com.celiangarcia.promql
 
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import com.intellij.lang.injection.InjectedLanguageManager
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -21,8 +22,9 @@ class PromQLYamlInjectionTest : BasePlatformTestCase() {
                 """.trimIndent()
         )
 
-        val inlineExpression = myFixture.findInjectedElementAt(file.text.indexOf("rate"))
-        val blockExpression = myFixture.findInjectedElementAt(file.text.lastIndexOf("rate"))
+        val injectionManager = InjectedLanguageManager.getInstance(myFixture.project)
+        val inlineExpression = injectionManager.findInjectedElementAt(file, file.text.indexOf("rate"))
+        val blockExpression = injectionManager.findInjectedElementAt(file, file.text.lastIndexOf("rate"))
 
         assertNotNull(inlineExpression)
         assertNotNull(blockExpression)
@@ -41,7 +43,8 @@ class PromQLYamlInjectionTest : BasePlatformTestCase() {
 
         val expressionOffset = file.text.indexOf("some_other_language")
 
-        assertNull(myFixture.findInjectedElementAt(expressionOffset))
+        val injectionManager = InjectedLanguageManager.getInstance(myFixture.project)
+        assertNull(injectionManager.findInjectedElementAt(file, expressionOffset))
     }
 
     override fun getTestDataPath() = ""
