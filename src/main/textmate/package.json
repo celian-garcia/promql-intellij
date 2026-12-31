@@ -1,0 +1,16 @@
+{
+  "name": "promql-textmate",
+  "version": "0.1.0",
+  "contributes": {
+    "languages": [
+      { "id": "promql", "extensions": [".promql"] }
+    ],
+    "grammars": [
+      {
+        "language": "promql",
+        "scopeName": "source.promql",
+        "path": "./syntaxes/promql.tmLanguage.json"
+      }
+    ]
+  }
+}

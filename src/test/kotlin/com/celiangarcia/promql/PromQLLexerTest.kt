@@ -18,7 +18,7 @@ class PromQLLexerTest {
 
         assertEquals(
             listOf(
-                "FUNCTION" to "rate",
+                "IDENTIFIER" to "rate",
                 "BRACKET" to "(",
                 "IDENTIFIER" to "http_requests_total",
                 "BRACKET" to "{",

@@ -1,4 +1,5 @@
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
+import org.jetbrains.intellij.platform.gradle.tasks.PrepareSandboxTask
 
 plugins {
     kotlin("jvm") version "2.4.0"
@@ -24,10 +25,24 @@ dependencies {
             local(localIdeaPath)
         }
         bundledPlugin("org.jetbrains.plugins.yaml")
+        bundledPlugin("org.jetbrains.plugins.textmate")
         bundledModule("org.intellij.intelliLang")
         testFramework(TestFrameworkType.Platform)
     }
     testImplementation("junit:junit:4.13.2")
+}
+
+tasks.withType<PrepareSandboxTask>().configureEach {
+    from("src/main/textmate") {
+        into("${rootProject.name}/textmate")
+    }
+    from("vendor/promql-textmate/lib/syntaxes") {
+        include("promql.tmLanguage.json")
+        into("${rootProject.name}/textmate/syntaxes")
+    }
+    from("vendor/promql-textmate/LICENSE") {
+        into("${rootProject.name}/textmate")
+    }
 }
 
 kotlin {

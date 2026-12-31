@@ -10,8 +10,10 @@ yet parse PromQL, validate expressions, or provide metric-aware completion.
 ## Build
 
 Requires JDK 25 or newer and Gradle 9.9.4 (the wrapper is provided).
+Initialize the shared grammar submodule after cloning:
 
 ```sh
+git submodule update --init --recursive
 ./gradlew test
 ./gradlew buildPlugin
 ```
@@ -23,7 +25,7 @@ To use an installed IntelliJ IDEA instead of downloading the platform, pass
 ## Install
 
 The plugin targets IntelliJ IDEA 2026.3 (build 263) and requires the bundled
-YAML and IntelliLang plugins. Download the `promql-intellij` artifact from a
+YAML, TextMate Bundles and IntelliLang plugins. Download the `promql-intellij` artifact from a
 successful [CI run](https://github.com/celian-garcia/promql-intellij/actions/workflows/ci.yml)
 and extract its outer archive, or build the plugin locally as described above.
 In IntelliJ, open **Settings | Plugins**, select the gear icon, choose
@@ -51,7 +53,8 @@ groups:
 
 ## Known limitations
 
-- The lexer is a lightweight highlighter, not a PromQL parser.
+- Highlighting uses the pinned [promql-textmate](https://github.com/celian-garcia/promql-textmate)
+  grammar; it is not a PromQL parser. Dependabot proposes submodule updates.
 - YAML injection intentionally targets `expr` values under a `groups`/`rules`
   hierarchy; it does not yet validate the complete Prometheus rule schema.
 - Metric names and labels are highlighted as identifiers; completion and

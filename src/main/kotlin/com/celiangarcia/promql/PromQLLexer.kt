@@ -95,7 +95,7 @@ class PromQLLexer : LexerBase() {
         ) {
             tokenEnd++
         }
-        return PromQLTokenTypes.classifyIdentifier(buffer.subSequence(tokenStart, tokenEnd).toString())
+        return PromQLTokenTypes.IDENTIFIER
     }
 
     private fun scanOperator(): IElementType {
