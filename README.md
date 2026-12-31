@@ -20,6 +20,19 @@ The plugin ZIP is written to `build/distributions/`.
 To use an installed IntelliJ IDEA instead of downloading the platform, pass
 `-PlocalIdeaPath="/path/to/IntelliJ IDEA.app"`.
 
+## Install
+
+The plugin targets IntelliJ IDEA 2026.3 (build 263) and requires the bundled
+YAML and IntelliLang plugins. Download the `promql-intellij` artifact from a
+successful [CI run](https://github.com/celian-garcia/promql-intellij/actions/workflows/ci.yml)
+and extract its outer archive, or build the plugin locally as described above.
+In IntelliJ, open **Settings | Plugins**, select the gear icon, choose
+**Install Plugin from Disk**, and select the plugin ZIP. Restart the IDE if
+prompted.
+
+CI artifacts expire and are intended for testing; this experimental plugin is
+not yet published on JetBrains Marketplace.
+
 ## Try it in IntelliJ IDEA
 
 Run `./gradlew runIde`, open a Prometheus rules YAML file, and check an `expr`
