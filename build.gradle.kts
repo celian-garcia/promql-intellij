@@ -45,6 +45,10 @@ tasks.withType<PrepareSandboxTask>().configureEach {
     }
 }
 
+tasks.test {
+    testLogging.exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+}
+
 kotlin {
     jvmToolchain(25)
 }
